@@ -1,0 +1,1368 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ТИХИЙ ГОРИЗОНТ — Путешествия без толп и суеты</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Шрифты Google Fonts: Playfair Display & Plus Jakarta Sans -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+theme: {
+extend: {
+colors: {
+ivory: '#FAF8F5',
+sand: '#EFECE6',
+sandDark: '#E2DDD3',
+pine: '#1A362D',
+pineLight: '#284D40',
+terracotta: '#C46D53',
+terracottaHover: '#AE5A41',
+charcoal: '#232625',
+muted: '#646A68'
+},
+fontFamily: {
+serif: ['"Playfair Display"', 'Georgia', 'serif'],
+sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+}
+}
+}
+}
+</script>
+<style>
+body {
+background-color: #FAF8F5;
+color: #232625;
+font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+overflow-x: hidden;
+}
+.font-editorial {
+font-family: 'Playfair Display', Georgia, serif;
+}
+.no-scrollbar::-webkit-scrollbar {
+display: none;
+}
+.no-scrollbar {
+-ms-overflow-style: none;
+scrollbar-width: none;
+}
+@keyframes fadeUp {
+from {
+opacity: 0;
+transform: translateY(14px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+.animate-fade-up {
+animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.article-prose p {
+margin-bottom: 1.3rem;
+line-height: 1.82;
+font-size: 1.05rem;
+color: #2C302E;
+}
+.article-prose h3 {
+font-family: 'Playfair Display', Georgia, serif;
+font-size: 1.45rem;
+font-weight: 600;
+color: #1A362D;
+margin-top: 2rem;
+margin-bottom: 0.8rem;
+line-height: 1.3;
+}
+.tab-active {
+background-color: #1A362D !important;
+color: #FAF8F5 !important;
+box-shadow: 0 2px 8px rgba(26, 54, 45, 0.2);
+}
+.chip-active {
+background-color: #1A362D !important;
+color: #FAF8F5 !important;
+border-color: #1A362D !important;
+}
+</style>
+</head>
+<body class="antialiased selection:bg-terracotta selection:text-white">
+
+<!-- ШАПКА САЙТА -->
+<header id="top-header" class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-sandDark/80">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-20 gap-3">
+<!-- Логотип -->
+<button type="button" id="logo-reset-btn" class="flex items-center gap-3 text-left group focus:outline-none">
+<div class="w-10 h-10 rounded-full bg-pine text-ivory flex items-center justify-center transition-transform duration-300 group-hover:scale-105 shrink-0">
+<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.7" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M3 17l6-6 4 4 8-8M14 7h7v7" />
+</svg>
+</div>
+<div>
+<span class="font-editorial text-lg sm:text-2xl font-bold tracking-tight text-pine block leading-none">ТИХИЙ ГОРИЗОНТ</span>
+<span class="text-[10px] uppercase tracking-[0.2em] text-muted font-medium block mt-1">Quiet Horizon Travel</span>
+</div>
+</button>
+
+<!-- Навигация по разделам (Desktop) -->
+<nav class="hidden xl:flex items-center gap-1 bg-sand/80 p-1.5 rounded-full border border-sandDark/60" id="desktop-tabs" role="tablist" aria-label="Разделы журнала">
+<button type="button" role="tab" aria-selected="true" aria-pressed="true" data-cat="all" class="section-tab tab-active px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-charcoal hover:text-pine">Все разделы</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="discovery2026" class="section-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-charcoal hover:text-pine">Открытие 2026 года</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="places2027" class="section-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-charcoal hover:text-pine">Места 2027 года</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="urban" class="section-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-charcoal hover:text-pine">Городской туризм</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="beach" class="section-tab px-3.5 py-1.5 rounded-full text-xs font-medium transition-all text-charcoal hover:text-pine">Пляжный туризм</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="budget2026" class="section-tab px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all text-terracotta hover:bg-terracotta/10">Бюджет из РФ</button>
+</nav>
+
+<!-- Кнопки быстрой навигации к инструментам -->
+<div class="flex items-center gap-2">
+<button type="button" id="scroll-to-calc-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-pine/25 bg-ivory hover:bg-pine hover:text-ivory text-pine text-xs font-medium transition-colors">
+<span>Калькулятор</span>
+</button>
+<button type="button" id="scroll-to-checklist-btn" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-sandDark bg-sand/70 hover:bg-sandDark text-charcoal text-xs font-medium transition-colors">
+<span>Чек-лист</span>
+</button>
+</div>
+</div>
+
+<!-- Горизонтальные вкладки для мобильных и планшетов -->
+<div class="xl:hidden flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1" id="mobile-tabs" role="tablist" aria-label="Разделы журнала">
+<button type="button" role="tab" aria-selected="true" aria-pressed="true" data-cat="all" class="section-tab tab-active shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal transition-all">Все разделы</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="discovery2026" class="section-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal transition-all">Открытие 2026 года</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="places2027" class="section-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal transition-all">Места 2027 года</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="urban" class="section-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal transition-all">Городской туризм</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="beach" class="section-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sand text-charcoal transition-all">Пляжный туризм</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="budget2026" class="section-tab shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-sand text-terracotta transition-all">Бюджет из РФ</button>
+</div>
+</div>
+</header>
+
+<!-- ГЛАВНЫЙ ЭКРАН (HERO) -->
+<section class="relative overflow-hidden bg-pine text-ivory pt-12 pb-16 sm:pt-18 sm:pb-22">
+<div class="absolute inset-0 z-0">
+<img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1920&q=80"
+alt="Уединенная горная долина на рассвете"
+onerror="this.onerror=null;this.src='https://placehold.co/1920x1080/1A362D/FAF8F5?text=Quiet+Horizon+Travel';"
+class="w-full h-full object-cover opacity-35">
+<div class="absolute inset-0 bg-gradient-to-t from-pine via-pine/75 to-pine/45"></div>
+</div>
+
+<div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="max-w-3xl">
+<div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivory/10 backdrop-blur-md border border-ivory/20 text-xs tracking-wider uppercase text-sand mb-5">
+<span class="w-2 h-2 rounded-full bg-terracotta"></span>
+<span>Малолюдные и безопасные маршруты • 2026–2027</span>
+</div>
+<h1 class="font-editorial text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.12] tracking-tight text-ivory mb-5">
+Путешествия без толп там, где <span class="italic font-normal text-terracotta">безопасно и тихо</span>
+</h1>
+<p class="text-base sm:text-lg text-sand/90 leading-relaxed mb-8 max-w-2xl">
+Авторский путеводитель по растущим направлениям с низким уровнем туристической перегрузки и высокой безопасностью: 13 статей в 5 разделах, фотогалереи, калькулятор поездки из России и чек-лист путешественника.
+</p>
+
+<div class="flex flex-wrap items-center gap-3.5 mb-10">
+<button type="button" id="hero-explore-btn" class="px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracottaHover text-white font-medium text-sm transition-all shadow-lg shadow-terracotta/25">
+Смотреть все статьи ↓
+</button>
+<button type="button" id="hero-budget-btn" class="px-6 py-3.5 rounded-full bg-ivory/10 hover:bg-ivory/20 backdrop-blur-sm border border-ivory/25 text-ivory font-medium text-sm transition-all">
+Бюджетный туризм из РФ
+</button>
+<button type="button" id="hero-calc-btn" class="px-5 py-3.5 rounded-full bg-ivory/5 hover:bg-ivory/15 border border-ivory/20 text-sand font-medium text-sm transition-all">
+Рассчитать бюджет
+</button>
+</div>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-7 border-t border-ivory/15">
+<div class="bg-ivory/5 backdrop-blur-sm rounded-2xl p-5 border border-ivory/10">
+<div class="text-terracotta font-editorial text-2xl sm:text-3xl font-bold mb-1">9.1 – 9.7 / 10</div>
+<div class="text-xs uppercase tracking-wider text-sand/75 font-medium mb-1">Безопасность регионов</div>
+<p class="text-xs text-sand/80 leading-relaxed">Проверенные направления с комфортной городской и природной средой.</p>
+</div>
+<div class="bg-ivory/5 backdrop-blur-sm rounded-2xl p-5 border border-ivory/10">
+<div class="text-ivory font-editorial text-2xl sm:text-3xl font-bold mb-1">13 статей</div>
+<div class="text-xs uppercase tracking-wider text-sand/75 font-medium mb-1">5 тематических разделов</div>
+<p class="text-xs text-sand/80 leading-relaxed">Открытия 2026, места 2027, города, пляжи и бюджетный гид из РФ.</p>
+</div>
+<div class="bg-ivory/5 backdrop-blur-sm rounded-2xl p-5 border border-ivory/10">
+<div class="text-ivory font-editorial text-2xl sm:text-3xl font-bold mb-1">39 фото</div>
+<div class="text-xs uppercase tracking-wider text-sand/75 font-medium mb-1">Галереи с авто-резервом</div>
+<p class="text-xs text-sand/80 leading-relaxed">По 3 фотографии в каждой статье с переключением и резервным фолбэком.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ПАНЕЛЬ ВКЛАДОК РАЗДЕЛОВ, ПОИСКА И ФИЛЬТРОВ -->
+<section id="articles-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-6">
+<div class="bg-sand/80 rounded-3xl p-5 sm:p-7 border border-sandDark/80 shadow-sm space-y-5">
+<!-- Строка заголовка + поиск с кнопкой очистки -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-sandDark">
+<div>
+<h2 class="font-editorial text-2xl sm:text-3xl font-bold text-pine">Разделы и каталог статей</h2>
+<p class="text-sm text-muted mt-1">Выберите раздел, быстрый фильтр или введите страну, город или тему в поиск.</p>
+</div>
+
+<div class="relative w-full lg:w-96 flex items-center">
+<svg class="w-4 h-4 text-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+<path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+</svg>
+<input type="text" id="search-input" placeholder="Поиск по странам, городам и тексту..."
+class="w-full pl-10 pr-20 py-2.5 rounded-full bg-ivory border border-sandDark text-sm text-charcoal placeholder:text-muted/70 focus:outline-none focus:border-pine transition-colors">
+<button type="button" id="clear-search-btn" class="hidden absolute right-2.5 px-2.5 py-1 rounded-full bg-sand hover:bg-sandDark text-[11px] font-medium text-charcoal transition-colors">
+Очистить
+</button>
+</div>
+</div>
+
+<!-- Вкладки разделов внутри панели (синхронизированы с шапкой) -->
+<div class="flex flex-wrap items-center gap-2" id="panel-tabs" role="tablist" aria-label="Быстрый выбор раздела">
+<button type="button" role="tab" aria-selected="true" aria-pressed="true" data-cat="all" class="section-tab tab-active px-3.5 py-2 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal transition-all">Все разделы (13)</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="discovery2026" class="section-tab px-3.5 py-2 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal transition-all">Открытие 2026 года (3)</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="places2027" class="section-tab px-3.5 py-2 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal transition-all">Места 2027 года (3)</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="urban" class="section-tab px-3.5 py-2 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal transition-all">Городской туризм (3)</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="beach" class="section-tab px-3.5 py-2 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal transition-all">Пляжный туризм (3)</button>
+<button type="button" role="tab" aria-selected="false" aria-pressed="false" data-cat="budget2026" class="section-tab px-3.5 py-2 rounded-full text-xs font-semibold bg-ivory border border-sandDark text-terracotta transition-all">Бюджетный туризм из РФ</button>
+</div>
+
+<!-- Быстрые фильтры-теги + счетчик + кнопка сброса -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-xs font-semibold uppercase tracking-wider text-muted mr-1">Фильтры:</span>
+<button type="button" id="tag-visafree" aria-pressed="false" class="filter-tag px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal hover:border-pine transition-all">
+Без визы / просто
+</button>
+<button type="button" id="tag-budget" aria-pressed="false" class="filter-tag px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal hover:border-pine transition-all">
+Бюджетно из РФ
+</button>
+<button type="button" id="tag-safety" aria-pressed="false" class="filter-tag px-3.5 py-1.5 rounded-full text-xs font-medium bg-ivory border border-sandDark text-charcoal hover:border-pine transition-all">
+Безопасность 9.2+
+</button>
+<button type="button" id="reset-filters-btn" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-terracotta/10 hover:bg-terracotta/20 text-terracotta border border-terracotta/25 transition-all">
+Сброс фильтров
+</button>
+</div>
+
+<div id="results-counter" class="text-xs font-medium text-muted">Показано: 13 статей</div>
+</div>
+</div>
+</section>
+
+<!-- БАННЕР АКТИВНОГО РАЗДЕЛА И СЕТКА СТАТЕЙ -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 pb-20">
+<div id="section-banner" class="mb-8 bg-ivory rounded-2xl p-5 sm:p-6 border border-sandDark animate-fade-up">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+<div>
+<span id="section-badge" class="inline-block px-3 py-1 rounded-full bg-pine/10 text-pine text-xs font-semibold uppercase tracking-wider mb-2">Все разделы</span>
+<h3 id="section-title" class="font-editorial text-2xl sm:text-3xl font-bold text-pine">Все публикации журнала (13 статей)</h3>
+<p id="section-desc" class="text-sm text-muted mt-1 max-w-3xl">Малолюдные и безопасные маршруты в пяти разделах: открытия 2026, места 2027, спокойный городской и пляжный туризм, а также подробный обзор бюджетных поездок из России.</p>
+</div>
+</div>
+</div>
+
+<!-- Карточки статей -->
+<div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+<!-- Пустое состояние -->
+<div id="empty-state" class="hidden text-center py-16 px-6 bg-sand/50 rounded-3xl border border-sandDark mt-4">
+<h3 class="font-editorial text-2xl font-bold text-pine mb-2">Подходящих статей не найдено</h3>
+<p class="text-sm text-muted mb-5 max-w-md mx-auto">Попробуйте изменить поисковый запрос или нажмите кнопку сброса, чтобы вернуть все статьи.</p>
+<button type="button" id="empty-reset-btn" class="px-5 py-2.5 rounded-full bg-pine hover:bg-pineLight text-ivory text-xs font-medium transition-colors">
+Сброс фильтров
+</button>
+</div>
+</main>
+
+<!-- КАЛЬКУЛЯТОР ПОЕЗДКИ ИЗ РФ И ЧЕК-ЛИСТ ПУТЕШЕСТВЕННИКА -->
+<section id="tools-section" class="bg-sand border-t border-sandDark py-16 sm:py-20">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-12">
+<span class="text-xs uppercase tracking-[0.2em] text-terracotta font-semibold">Интерактивные инструменты</span>
+<h2 class="font-editorial text-3xl sm:text-4xl font-bold text-pine mt-2">Калькулятор поездки и чек-лист</h2>
+<p class="text-sm text-muted mt-2">Рассчитайте ориентировочный бюджет с перелетом из России и отметьте важные шаги подготовки.</p>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+<!-- Калькулятор поездки (7 колонок) -->
+<div id="calculator-card" class="lg:col-span-7 bg-ivory rounded-3xl p-6 sm:p-8 border border-sandDark shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-3 mb-6">
+<h3 class="font-editorial text-2xl font-bold text-pine">Калькулятор поездки из РФ</h3>
+<button type="button" id="calc-reset-btn" class="px-3.5 py-1.5 rounded-full bg-sand hover:bg-sandDark text-charcoal text-xs font-medium transition-colors">
+Сбросить расчет
+</button>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-6">
+<div>
+<label for="calc-destination" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Направление</label>
+<select id="calc-destination" class="w-full px-4 py-3 rounded-2xl bg-sand/70 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-pine">
+<option value="georgia" data-flight="34000" data-day="5200" data-article="1" data-visa="Без визы">Грузия: Местия и Сванетия</option>
+<option value="srilanka" data-flight="57000" data-day="5000" data-article="2" data-visa="Без визы / ETA">Шри-Ланка: Тропа Пекое</option>
+<option value="greece" data-flight="55000" data-day="9200" data-article="3" data-visa="Шенген">Греция: Остров Алоннисос</option>
+<option value="latvia" data-flight="48000" data-day="8200" data-article="4" data-visa="Шенген">Латвия: Лиепая (КСЕ 2027)</option>
+<option value="uruguay_coast" data-flight="126000" data-day="8800" data-article="5" data-visa="Без визы до 90 дн.">Уругвай: Пунта-дель-Дьябло</option>
+<option value="jordan" data-flight="54000" data-day="7200" data-article="6" data-visa="Виза / Jordan Pass">Иордания: Аджлун и Умм-Кайс</option>
+<option value="uruguay_cities" data-flight="126000" data-day="8500" data-article="7" data-visa="Без визы до 90 дн.">Уругвай: Колония и Монтевидео</option>
+<option value="canada" data-flight="115000" data-day="12000" data-article="8" data-visa="Виза Канады">Канада: Уайтхорс, Юкон</option>
+<option value="china_cities" data-flight="43000" data-day="5800" data-article="9" data-visa="Безвиз / транзит">Китай: Чэнду и Чунцин</option>
+<option value="china_beach" data-flight="41000" data-day="4900" data-article="10" data-visa="Безвиз / транзит">Китай: Бэйдайхэ (Желтое море)</option>
+<option value="vietnam" data-flight="54000" data-day="4700" data-article="11" data-visa="Без визы до 45 дн.">Вьетнам: Дананг и Сон Тра</option>
+<option value="uruguay_beach" data-flight="126000" data-day="9200" data-article="12" data-visa="Без визы до 90 дн.">Уругвай: Пунта-дель-Эсте и Роча</option>
+<option value="uzbekistan" data-flight="30000" data-day="4200" data-article="13" data-visa="Без визы">Узбекистан: Самарканд и Бухара</option>
+</select>
+</div>
+
+<div>
+<label for="calc-style" class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Стиль отдыха</label>
+<select id="calc-style" class="w-full px-4 py-3 rounded-2xl bg-sand/70 border border-sandDark text-sm text-charcoal focus:outline-none focus:border-pine">
+<option value="0.75">Бюджетный (гестхаусы, локальная еда, транспорт)</option>
+<option value="1" selected>Комфортный (бутик-отели, кафе, экскурсии)</option>
+<option value="1.5">Премиальный (эко-лоджи, индивидуальный формат)</option>
+</select>
+</div>
+
+<div>
+<div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+<label for="calc-days">Длительность</label>
+<span id="calc-days-value" class="text-pine font-bold">8 дней</span>
+</div>
+<input type="range" id="calc-days" min="3" max="21" value="8" class="w-full accent-pine cursor-pointer">
+</div>
+
+<div>
+<div class="flex justify-between text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+<label for="calc-travelers">Путешественников</label>
+<span id="calc-travelers-value" class="text-pine font-bold">1 чел.</span>
+</div>
+<input type="range" id="calc-travelers" min="1" max="4" value="1" class="w-full accent-pine cursor-pointer">
+</div>
+</div>
+</div>
+
+<div class="bg-pine text-ivory rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<div class="text-[11px] uppercase tracking-wider text-sand/75 mb-1">Итоговый ориентир (с перелетом из РФ)</div>
+<div id="calc-total-price" class="font-editorial text-3xl sm:text-4xl font-bold text-ivory">74 000 ₽</div>
+<div id="calc-details" class="text-xs text-sand/85 mt-1.5">Перелет: ~34 000 ₽ • На месте: ~40 000 ₽ • Без визы</div>
+</div>
+<button type="button" id="calc-open-article-btn" class="shrink-0 px-5 py-3 rounded-full bg-terracotta hover:bg-terracottaHover text-white text-xs font-semibold transition-colors">
+Открыть статью →
+</button>
+</div>
+</div>
+
+<!-- Чек-лист путешественника (5 колонок) -->
+<div id="checklist-card" class="lg:col-span-5 bg-ivory rounded-3xl p-6 sm:p-8 border border-sandDark shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between gap-3 mb-3">
+<h3 class="font-editorial text-2xl font-bold text-pine">Чек-лист путешественника</h3>
+<button type="button" id="checklist-reset-btn" class="px-3.5 py-1.5 rounded-full bg-sand hover:bg-sandDark text-charcoal text-xs font-medium transition-colors">
+Сбросить
+</button>
+</div>
+
+<div class="flex items-center justify-between text-xs text-muted mb-2">
+<span>Готовность к поездке</span>
+<span id="checklist-count" class="font-semibold text-pine">0 из 6</span>
+</div>
+<div class="w-full h-2.5 bg-sand rounded-full overflow-hidden mb-5">
+<div id="checklist-bar" class="h-full bg-terracotta transition-all duration-300" style="width: 0%;"></div>
+</div>
+
+<div class="space-y-2.5" id="checklist-items">
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/60 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" class="checklist-checkbox mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Проверены правила въезда, визы/транзита и срок действия паспорта</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/60 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" class="checklist-checkbox mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Оформлена страховка с покрытием медицины и выбранных активностей</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/60 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" class="checklist-checkbox mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Подготовлены наличные (новые купюры USD/EUR) и рабочие способы оплаты</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/60 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" class="checklist-checkbox mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Скачаны офлайн-карты маршрутов, сохранены адреса отелей и контакты</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/60 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" class="checklist-checkbox mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Собран базовый комплект: пауэрбанк, адаптер розеток, аптечка и удобная обувь</span>
+</label>
+<label class="flex items-start gap-3 p-3 rounded-2xl bg-sand/60 hover:bg-sand transition-colors cursor-pointer">
+<input type="checkbox" class="checklist-checkbox mt-0.5 w-4 h-4 accent-pine rounded">
+<span class="text-xs sm:text-sm text-charcoal leading-snug">Учтена сезонность погоды и локальные правила безопасности в регионе</span>
+</label>
+</div>
+</div>
+
+<div id="checklist-complete-banner" class="hidden mt-4 p-3 rounded-2xl bg-pine/10 text-pine text-xs font-semibold text-center">
+Все пункты чек-листа отмечены — маршрут готов!
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ПОДВАЛ -->
+<footer class="bg-pine text-sand/80 py-10 border-t border-pineLight">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+<div>
+<span class="font-editorial text-lg font-bold text-ivory">ТИХИЙ ГОРИЗОНТ</span>
+<span class="text-sand/65 ml-2">Онлайн-журнал о тихих и безопасных путешествиях</span>
+</div>
+<div class="text-sand/65">
+Фотографии: свободные коллекции Unsplash • Резервный фолбэк: placehold.co
+</div>
+</div>
+</footer>
+
+<!-- КНОПКА «НАВЕРХ» -->
+<button type="button" id="scroll-top-btn" aria-label="Наверх" title="Наверх"
+class="fixed bottom-5 right-5 z-30 hidden items-center gap-1.5 px-4 py-3 rounded-full bg-pine hover:bg-pineLight text-ivory text-xs font-semibold shadow-xl border border-ivory/15 transition-all">
+<span>↑ Наверх</span>
+</button>
+
+<!-- ПОЛНОЭКРАННЫЙ МОДАЛЬНЫЙ РИДЕР СТАТЬИ -->
+<div id="article-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-charcoal/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-article-title">
+<div id="modal-backdrop" class="min-h-screen px-2 sm:px-6 py-4 sm:py-8 flex items-start justify-center">
+<div class="relative w-full max-w-4xl bg-ivory rounded-3xl shadow-2xl border border-sandDark overflow-hidden animate-fade-up" onclick="event.stopPropagation()">
+<!-- Верхняя панель ридера -->
+<div class="sticky top-0 z-20 bg-ivory/95 backdrop-blur-md border-b border-sandDark px-4 sm:px-8 py-4 flex items-center justify-between gap-3">
+<div class="flex items-center gap-2.5 min-w-0">
+<span id="modal-category-badge" class="px-3 py-1 rounded-full bg-pine/10 text-pine text-xs font-semibold truncate">Раздел</span>
+<span id="modal-article-counter" class="hidden sm:inline text-xs text-muted">Статья 1 из 13</span>
+</div>
+<button type="button" id="modal-close-btn" aria-label="Закрыть статью" title="Закрыть (Esc)"
+class="px-3.5 py-2 rounded-full bg-sand hover:bg-terracotta hover:text-white text-charcoal text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0">
+<span>Закрыть</span>
+<span class="text-base leading-none">×</span>
+</button>
+</div>
+
+<!-- Тело статьи -->
+<div id="modal-article-body" class="px-5 sm:px-10 py-7 sm:py-9"></div>
+
+<!-- Нижняя навигация между статьями -->
+<div class="bg-sand/85 border-t border-sandDark px-5 sm:px-10 py-5 flex flex-col sm:flex-row items-center justify-between gap-3">
+<button type="button" id="modal-prev-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-ivory border border-sandDark hover:border-pine text-pine text-xs font-semibold transition-colors">
+← Предыдущая
+</button>
+<button type="button" id="modal-back-to-list-btn" class="text-xs text-muted hover:text-pine underline font-medium">
+К списку статей
+</button>
+<button type="button" id="modal-next-btn" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-pine hover:bg-pineLight text-ivory text-xs font-semibold transition-colors">
+Следующая →
+</button>
+</div>
+</div>
+</div>
+</div>
+
+<script>
+// Описания разделов
+const SECTIONS_META = {
+all: {
+badge: 'Все разделы',
+title: 'Все публикации журнала (13 статей)',
+desc: 'Безопасные и малолюдные маршруты по пяти разделам: открытия 2026 года, места 2027 года, спокойный городской и пляжный туризм, а также бюджетные поездки из России.'
+},
+discovery2026: {
+badge: 'Раздел 1 • Открытие 2026 года',
+title: 'Открытие 2026 года (3 статьи)',
+desc: 'Свежие маршруты с развивающейся инфраструктурой, тишиной и высоким уровнем безопасности.'
+},
+places2027: {
+badge: 'Раздел 2 • Места 2027 года',
+title: 'Места 2027 года (3 статьи)',
+desc: 'Направления на пороге роста интереса в 2027 году — от культурной столицы Европы до тихих уголков планеты.'
+},
+urban: {
+badge: 'Раздел 3 • Городской туризм',
+title: 'Городской туризм (3 статьи)',
+desc: 'Города с комфортным ритмом, архитектурой и спокойной атмосферой для прогулок.'
+},
+beach: {
+badge: 'Раздел 4 • Пляжный туризм',
+title: 'Пляжный туризм (3 статьи)',
+desc: 'Уединенные бухты, широкие берега и курорты без переполненных пляжей.'
+},
+budget2026: {
+badge: 'Раздел 5 • Бюджетный туризм из России сегодня',
+title: 'Бюджетный туризм из России сегодня: обзор стран и разбор',
+desc: 'Куда и как бюджетно слетать отдохнуть из России, сравнение расходов на неделю и практические советы.'
+}
+};
+
+// 13 статей по 5 разделам; в каждой статье ровно 3 фотографии
+const ARTICLES = [
+// 1. Открытие 2026 года (3 статьи)
+{
+id: 1,
+category: 'discovery2026',
+categoryLabel: 'Открытие 2026 года',
+country: 'Грузия',
+place: 'Местия и Верхняя Сванетия',
+title: 'Местия и Верхняя Сванетия: каменные башни и горные тропы без суеты',
+summary: 'Высокогорная долина Большого Кавказа с маркированными тропами, ледником Чалаади и спокойным ритмом жизни.',
+readTime: '6 мин',
+safety: 9.3,
+visaFree: true,
+budgetFriendly: true,
+budgetLabel: 'от 65 000 ₽ / нед.',
+season: 'Июнь — Октябрь',
+cover: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80', caption: 'Исторические сванские башни в Местии на фоне гор.' },
+{ url: 'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80', caption: 'Высокогорные хребты и альпийские тропы Верхней Сванетии.' },
+{ url: 'https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1200&q=80', caption: 'Ледниковые долины и сосновые склоны вокруг Местии.' }
+ ],
+body: &lt;p&gt;Верхняя Сванетия остается одним из самых выразительных и при этом неперегруженных горных регионов Кавказа. Здесь нет курортного шума крупных прибрежных городов, а главные ценности — чистый воздух, панорамные тропы и домашние гостевые дома.&lt;/p&gt; &lt;h3&gt;Тропы к озерам Корульди и леднику Чалаади&lt;/h3&gt; &lt;p&gt;Из Местии удобно выходить на однодневные радиальные маршруты: к леднику Чалаади через хвойный лес или на рассвете к озерам Корульди с видами на вершину Ушба.&lt;/p&gt; &lt;h3&gt;Безопасность и планирование&lt;/h3&gt; &lt;p&gt;Выходите на горные тропы с утра, берите запас воды и теплый слой одежды — погода в горах меняется быстро даже летом.&lt;/p&gt;,
+tips: {
+transport: 'Перелет в Тбилиси или Кутаиси, далее трансфер/маршрутка в Местию или местный перелет.',
+safety: 'Высокая бытовая безопасность; соблюдайте правила горного треккинга.',
+budget: 'Гестхаусы с питанием и понятная логистика делают регион доступным.',
+timing: 'Лучшее время для треккинга — с июня по октябрь.'
+}
+},
+{
+id: 2,
+category: 'discovery2026',
+categoryLabel: 'Открытие 2026 года',
+country: 'Шри-Ланка',
+place: 'Тропа Пекое (Pekoe Trail)',
+title: 'Тропа Пекое на Шри-Ланке: 300 км среди чайных плантаций и прохлады',
+summary: 'Пеший маршрут по центральному нагорью мимо чайных террас, эвкалиптов и горных станций вместо шумных пляжей.',
+readTime: '7 мин',
+safety: 9.1,
+visaFree: true,
+budgetFriendly: true,
+budgetLabel: 'от 85 000 ₽ / нед.',
+season: 'Янв — Апр, Июль — Авг',
+cover: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1546708973-b339540b5162?auto=format&fit=crop&w=1200&q=80', caption: 'Зеленые чайные плантации в центральном нагорье Шри-Ланки.' },
+{ url: 'https://images.unsplash.com/photo-1588598198321-9735fd52455b?auto=format&fit=crop&w=1200&q=80', caption: 'Железнодорожные виды среди холмов и туманов нагорья.' },
+{ url: 'https://images.unsplash.com/photo-1566296314736-6eaac1ca0cb9?auto=format&fit=crop&w=1200&q=80', caption: 'Пешие тропы между горными поселками и плантациями.' }
+ ],
+body: &lt;p&gt;Центральное нагорье Шри-Ланки привлекает прохладным воздухом, зелеными холмами и неспешным темпом. Маршрут Pekoe Trail разделен на этапы, поэтому можно пройти как один-два отрезка, так и выстроить недельный маршрут.&lt;/p&gt; &lt;h3&gt;Комфортный формат без тяжелого рюкзака&lt;/h3&gt; &lt;p&gt;Удобно базироваться в Канди, Нувара-Элии или Хапутале, выбирая дневные переходы и возвращаясь в отель или бунгало на чайной плантации.&lt;/p&gt;,
+tips: {
+transport: 'Перелет в Коломбо, далее поезд или автомобиль в центральные районы.',
+safety: 'Дружелюбная местная среда; удобная обувь с хорошим сцеплением обязательна.',
+budget: 'Недорогое питание и колоритное жилье на плантациях.',
+timing: 'Сухие месяцы в горах — январь–апрель и летние окна.'
+}
+},
+{
+id: 3,
+category: 'discovery2026',
+categoryLabel: 'Открытие 2026 года',
+country: 'Греция',
+place: 'Остров Алоннисос',
+title: 'Алоннисос: сосны, морской заповедник и греческий покой',
+summary: 'Зеленый остров Северных Спорад с прозрачными бухтами, Старой Хорой и отсутствием круизных толп.',
+readTime: '6 мин',
+safety: 9.6,
+visaFree: false,
+budgetFriendly: false,
+budgetLabel: 'от 115 000 ₽ / нед.',
+season: 'Май — Июнь, Сент — Окт',
+cover: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=1200&q=80', caption: 'Традиционная островная архитектура и виды на Эгейское море.' },
+{ url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', caption: 'Прозрачная вода и спокойные бухты архипелага.' },
+{ url: 'https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=80', caption: 'Камерные улочки и неспешные прогулки у побережья.' }
+ ],
+body: &lt;p&gt;Алоннисос подойдет тем, кто ищет в Греции тишину, хвойные леса и чистую воду вместо оживленных раскрученных островов.&lt;/p&gt; &lt;h3&gt;Старая Хора и морской парк&lt;/h3&gt; &lt;p&gt;Поднимитесь в Старую Хору к закату и запланируйте морскую прогулку по акватории национального парка Северных Спорад.&lt;/p&gt;,
+tips: {
+transport: 'Перелет в Афины или Салоники, переезд к порту и паром/катамаран на остров.',
+safety: 'Очень спокойная островная атмосфера и низкий уровень преступности.',
+budget: 'Средне-высокий европейский сегмент; выгоднее в межсезонье.',
+timing: 'Май–июнь и сентябрь–октябрь — тепло и мало отдыхающих.'
+}
+},
+
+// 2. Места 2027 года (3 статьи)
+{
+id: 4,
+category: 'places2027',
+categoryLabel: 'Места 2027 года',
+country: 'Латвия',
+place: 'Лиепая',
+title: 'Лиепая — культурная столица Европы 2027: дюны, модерн и ветер Балтики',
+summary: 'Приморский город на западе Латвии с широкими песчаными пляжами, кварталами модерна и культурной программой 2027 года.',
+readTime: '6 мин',
+safety: 9.4,
+visaFree: false,
+budgetFriendly: false,
+budgetLabel: 'от 90 000 ₽ / нед.',
+season: 'Май — Сентябрь',
+cover: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1200&q=80', caption: 'Широкие берега и песчаные дюны у Балтийского моря.' },
+{ url: 'https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80', caption: 'Городская архитектура и спокойные улицы для пеших прогулок.' },
+{ url: 'https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80', caption: 'Природные пейзажи и закаты на побережье.' }
+ ],
+body: &lt;p&gt;Лиепая готовится встретить статус культурной столицы Европы в 2027 году, сочетая балтийскую природу, музыкальную жизнь и компактный город для прогулок.&lt;/p&gt; &lt;h3&gt;От Приморского парка до Каросты&lt;/h3&gt; &lt;p&gt;В городе удобно чередовать прогулки по дюнам и паркам с посещением концертных площадок, музеев и исторических кварталов.&lt;/p&gt;,
+tips: {
+transport: 'Перелет со стыковкой до Риги, далее автобус или поезд до Лиепаи.',
+safety: 'Ухоженный и спокойный город с понятной инфраструктурой.',
+budget: 'Европейские цены; планируйте жилье заранее под события 2027 года.',
+timing: 'С мая по сентябрь — комфортная погода для прогулок у моря.'
+}
+},
+{
+id: 5,
+category: 'places2027',
+categoryLabel: 'Места 2027 года',
+country: 'Уругвай',
+place: 'Пунта-дель-Дьябло',
+title: 'Пунта-дель-Дьябло: спокойный океан и дюны на юге Атлантики',
+summary: 'Небольшой прибрежный поселок в департаменте Роча с расслабленным ритмом, океанскими пляжами и высокой безопасностью.',
+readTime: '7 мин',
+safety: 9.5,
+visaFree: true,
+budgetFriendly: false,
+budgetLabel: 'от 175 000 ₽ / нед.',
+season: 'Ноябрь — Апрель',
+cover: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', caption: 'Просторные пляжи и океанский прибой у побережья.' },
+{ url: 'https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=80', caption: 'Региональное виноделие и неспешные гастрономические паузы.' },
+{ url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80', caption: 'Песчаные берега и свободное пространство без плотной застройки.' }
+ ],
+body: &lt;p&gt;Уругвай выделяется стабильностью и спокойной атмосферой, а поселок Пунта-дель-Дьябло — отличный пример места, где время течет медленно.&lt;/p&gt; &lt;h3&gt;Океан, заповедники и неспешный отдых&lt;/h3&gt; &lt;p&gt;Рядом находятся природные парки и протяженные береговые линии, где легко провести день у воды без суеты крупных курортов.&lt;/p&gt;,
+tips: {
+transport: 'Дальний перелет с пересадками до Монтевидео или Буэнос-Айреса, затем автобус или авто.',
+safety: 'Один из самых спокойных регионов Южной Америки; следите за течениями в океане.',
+budget: 'Дорогие дальние перелеты компенсируются спокойным и качественным отдыхом.',
+timing: 'С ноября по апрель — теплый сезон в Южном полушарии.'
+}
+},
+{
+id: 6,
+category: 'places2027',
+categoryLabel: 'Места 2027 года',
+country: 'Иордания',
+place: 'Аджлун и Умм-Кайс',
+title: 'Север Иордании: дубовые леса Аджлуна и античный Умм-Кайс',
+summary: 'Зеленые холмы северного нагорья, заповедные тропы и древние руины с видами на долину реки Иордан.',
+readTime: '6 мин',
+safety: 9.3,
+visaFree: false,
+budgetFriendly: false,
+budgetLabel: 'от 110 000 ₽ / нед.',
+season: 'Март — Май, Сент — Нояб',
+cover: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1200&q=80', caption: 'Античные руины и панорамы на севере Иордании.' },
+{ url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=1200&q=80', caption: 'Лесные тропы и зеленые склоны заповедника Аджлун.' },
+{ url: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80', caption: 'Вечерний свет над холмами и долиной.' }
+ ],
+body: &lt;p&gt;Север Иордании показывает другую грань страны — с дубовыми лесами, прохладными склонами и спокойными археологическими площадками.&lt;/p&gt; &lt;h3&gt;Аджлун и Умм-Кайс в одном маршруте&lt;/h3&gt; &lt;p&gt;Маршрут легко совместить с поездкой из Аммана: лесные тропы Аджлуна дополняют античную атмосферу Умм-Кайса.&lt;/p&gt;,
+tips: {
+transport: 'Перелет в Амман, далее аренда авто, такси или организованный трансфер на север.',
+safety: 'Спокойный туристический маршрут; соблюдайте местные правила и питьевой режим.',
+budget: 'Удобно заранее оценить стоимость билетов на локации и трансферов.',
+timing: 'Весна и осень — наиболее мягкая температура для прогулок.'
+}
+},
+
+// 3. Городской туризм (3 статьи)
+{
+id: 7,
+category: 'urban',
+categoryLabel: 'Городской туризм',
+country: 'Уругвай',
+place: 'Колония-дель-Сакраменто и Монтевидео',
+title: 'Колония-дель-Сакраменто и Монтевидео: колониальные улочки и набережная Рамбла',
+summary: 'Сочетание старинного исторического квартала и спокойной приморской столицы с длинной набережной для прогулок.',
+readTime: '6 мин',
+safety: 9.4,
+visaFree: true,
+budgetFriendly: false,
+budgetLabel: 'от 170 000 ₽ / нед.',
+season: 'Октябрь — Апрель',
+cover: 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1518105779142-d975f22f1b0a?auto=format&fit=crop&w=1200&q=80', caption: 'Старинные улочки и уютная застройка исторического центра.' },
+{ url: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?auto=format&fit=crop&w=1200&q=80', caption: 'Городские кварталы и прогулочные пространства.' },
+{ url: 'https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=1200&q=80', caption: 'Вечерние огни города у воды на закате.' }
+ ],
+body: &lt;p&gt;Связка Колонии-дель-Сакраменто и Монтевидео дает спокойный городской опыт без суеты гигантских мегаполисов.&lt;/p&gt; &lt;h3&gt;Прогулки у воды и старый город&lt;/h3&gt; &lt;p&gt;В Колонии приятно гулять пешком по старинным кварталам, а в Монтевидео — пройтись вдоль набережной Рамбла к закату.&lt;/p&gt;,
+tips: {
+transport: 'Прилет в Монтевидео и переезд на автобусе или пароме через залив.',
+safety: 'Выбирайте проверенные районы для проживания и пользуйтесь официальным транспортом.',
+budget: 'Закладывайте бюджет на дальний перелет и неспешный ритм.',
+timing: 'С октября по апрель — комфортная погода для долгих прогулок.'
+}
+},
+{
+id: 8,
+category: 'urban',
+categoryLabel: 'Городской туризм',
+country: 'Канада',
+place: 'Уайтхорс, Юкон',
+title: 'Уайтхорс: северный город у реки Юкон, тайга и сияние',
+summary: 'Компактная столица территории Юкон, где лесные тропы начинаются рядом с городом, а зимой бывает видно северное сияние.',
+readTime: '6 мин',
+safety: 9.5,
+visaFree: false,
+budgetFriendly: false,
+budgetLabel: 'от 185 000 ₽ / нед.',
+season: 'Сент — Март, Июнь — Авг',
+cover: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=1200&q=80', caption: 'Северное сияние в ясную ночь за пределами городской засветки.' },
+{ url: 'https://images.unsplash.com/photo-1503614472-8c93d56e92ce?auto=format&fit=crop&w=1200&q=80', caption: 'Горные склоны и северная природа в окрестностях маршрутов.' },
+{ url: 'https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1200&q=80', caption: 'Звездное небо и морозный северный воздух.' }
+ ],
+body: &lt;p&gt;Уайтхорс сочетает камерную городскую жизнь с быстрым выходом к реке Юкон, лесным тропам и северному небу.&lt;/p&gt; &lt;h3&gt;Два сезона — два разных путешествия&lt;/h3&gt; &lt;p&gt;Летом здесь долгие дни и водные/пешие прогулки, а с осени до весны — шанс увидеть аврору при ясной погоде.&lt;/p&gt;,
+tips: {
+transport: 'Перелет через крупные канадские хабы с местным рейсом в Уайтхорс.',
+safety: 'Высокий уровень безопасности; зимой критически важна теплая экипировка.',
+budget: 'Высокий уровень цен на логистику и проживание.',
+timing: 'Сентябрь–март для сияния, лето — для троп и реки.'
+}
+},
+{
+id: 9,
+category: 'urban',
+categoryLabel: 'Городской туризм',
+country: 'Китай',
+place: 'Чэнду и Чунцин',
+title: 'Чэнду и Чунцин: чайные сады, многоуровневый город и удобная логистика',
+summary: 'Два крупных города юго-запада Китая, связанных скоростным поездом: парки, чайная культура и современная городская среда.',
+readTime: '7 мин',
+safety: 9.7,
+visaFree: true,
+budgetFriendly: true,
+budgetLabel: 'от 88 000 ₽ / нед.',
+season: 'Март — Май, Сент — Нояб',
+cover: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1547981609-4b6bfe67ca0b?auto=format&fit=crop&w=1200&q=80', caption: 'Многоуровневая городская застройка и вечерняя подсветка.' },
+{ url: 'https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?auto=format&fit=crop&w=1200&q=80', caption: 'Природные парки и заповедные зоны провинции Сычуань.' },
+{ url: 'https://images.unsplash.com/photo-1528164344705-47542687000d?auto=format&fit=crop&w=1200&q=80', caption: 'Традиционные мотивы и спокойные уголки городских парков.' }
+ ],
+body: &lt;p&gt;Чэнду известен парками и чайными, а Чунцин — рельефом на слиянии рек и высотной городской архитектурой. Между ними удобно перемещаться на скоростном поезде.&lt;/p&gt; &lt;h3&gt;Комфортная городская навигация&lt;/h3&gt; &lt;p&gt;Заранее установите карты и платежные приложения, сохраните адреса отелей иероглифами и планируйте переезды между городами заранее.&lt;/p&gt;,
+tips: {
+transport: 'Прямые или стыковочные рейсы в Чэнду/Чунцин и скоростные поезда между ними.',
+safety: 'Очень высокий уровень городской безопасности круглосуточно.',
+budget: 'Выгодное соотношение цены и качества внутри страны.',
+timing: 'Весна и осень — комфортнее всего по погоде.'
+}
+},
+
+// 4. Пляжный туризм (3 статьи)
+{
+id: 10,
+category: 'beach',
+categoryLabel: 'Пляжный туризм',
+country: 'Китай',
+place: 'Бэйдайхэ',
+title: 'Бэйдайхэ: песчаные берега Бохайского залива и сосновые парки',
+summary: 'Приморский курорт на севере Китая с протяженными пляжами, парковыми аллеями и удобным ж/д сообщением с Пекином.',
+readTime: '6 мин',
+safety: 9.6,
+visaFree: true,
+budgetFriendly: true,
+budgetLabel: 'от 72 000 ₽ / нед.',
+season: 'Май — Сентябрь',
+cover: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80', caption: 'Песчаный берег и спокойные волны у побережья.' },
+{ url: 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=80', caption: 'Восстановительный отдых и спокойные спа-пространства.' },
+{ url: 'https://images.unsplash.com/photo-1508804185872-d7badad00f7d?auto=format&fit=crop&w=1200&q=80', caption: 'Исторические места побережья неподалеку от курорта.' }
+ ],
+body: &lt;p&gt;Бэйдайхэ привлекает сочетанием морского воздуха, сосновых парков и простоты логистики через Пекин.&lt;/p&gt; &lt;h3&gt;Выбор времени для тихого отдыха&lt;/h3&gt; &lt;p&gt;Чтобы избежать пиковых наплывов внутренних отдыхающих, выбирайте май–июнь или начало осени и гуляйте по паркам в утренние часы.&lt;/p&gt;,
+tips: {
+transport: 'Перелет в Пекин, далее скоростной поезд до станции Бэйдайхэ.',
+safety: 'Спокойная курортная среда; купайтесь в обозначенных зонах.',
+budget: 'Доступные отели и питание по сравнению со многими морскими курортами.',
+timing: 'С мая по сентябрь; комфортнее вне пиковых праздников.'
+}
+},
+{
+id: 11,
+category: 'beach',
+categoryLabel: 'Пляжный туризм',
+country: 'Вьетнам',
+place: 'Полуостров Сон Тра и Дананг',
+title: 'Полуостров Сон Тра и Дананг: зеленые склоны и спокойные бухты',
+summary: 'Сочетание благоустроенного города, длинных пляжей и лесистого полуострова Сон Тра с уединенными бухтами.',
+readTime: '6 мин',
+safety: 9.2,
+visaFree: true,
+budgetFriendly: true,
+budgetLabel: 'от 84 000 ₽ / нед.',
+season: 'Февраль — Август',
+cover: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1559592413-7cec4d0cae2b?auto=format&fit=crop&w=1200&q=80', caption: 'Зеленые склоны полуострова Сон Тра над прибрежной водой.' },
+{ url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80', caption: 'Прибрежные пейзажи и тихие участки береговой линии.' },
+{ url: 'https://images.unsplash.com/photo-1504457047772-27faf1c00561?auto=format&fit=crop&w=1200&q=80', caption: 'Тропическая зелень и уютные точки для отдыха у моря.' }
+ ],
+body: &lt;p&gt;Район Дананга и полуострова Сон Тра позволяет легко чередовать пляжный отдых, прогулки по зеленым склонам и поездки в соседний Хойан.&lt;/p&gt; &lt;h3&gt;Уединение в бухтах&lt;/h3&gt; &lt;p&gt;Для более тихого отдыха выбирайте бухты у подножия Сон Тра и выходите к воде пораньше утром.&lt;/p&gt;,
+tips: {
+transport: 'Перелет во Вьетнам (Хошимин/Ханой/Дананг) с внутренним перелетом или трансфером.',
+safety: 'Удобный и спокойный город; на серпантинах полуострова будьте внимательны.',
+budget: 'Приятные цены на жилье, еду и локальные перемещения.',
+timing: 'С февраля по август — сухой и солнечный сезон в центральном Вьетнаме.'
+}
+},
+{
+id: 12,
+category: 'beach',
+categoryLabel: 'Пляжный туризм',
+country: 'Уругвай',
+place: 'Пунта-дель-Эсте и пляжи Рочи',
+title: 'Пунта-дель-Эсте и пляжи Рочи: атлантический берег и простор',
+summary: 'Протяженные песчаные берега, спокойные заливы и природные лагуны на атлантическом побережье Уругвая.',
+readTime: '6 мин',
+safety: 9.5,
+visaFree: true,
+budgetFriendly: false,
+budgetLabel: 'от 180 000 ₽ / нед.',
+season: 'Декабрь — Март',
+cover: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80', caption: 'Атлантический берег с широкой полосой песка.' },
+{ url: 'https://images.unsplash.com/photo-1505142468610-359e7d316be0?auto=format&fit=crop&w=1200&q=80', caption: 'Волны и прибрежный ветер на открытом берегу.' },
+{ url: 'https://images.unsplash.com/photo-1468413253725-0d5181091126?auto=format&fit=crop&w=1200&q=80', caption: 'Тихие прибрежные пространства и лагуны.' }
+ ],
+body: &lt;p&gt;Побережье от Пунта-дель-Эсте до Рочи ценится за масштаб береговой линии, свежий океанский воздух и спокойную среду.&lt;/p&gt; &lt;h3&gt;Пляжи и природные лагуны&lt;/h3&gt; &lt;p&gt;Здесь легко найти как более оборудованные пляжи, так и уединенные участки побережья в сторону Рочи.&lt;/p&gt;,
+tips: {
+transport: 'Перелет в Монтевидео и переезд вдоль побережья на автобусе или авто.',
+safety: 'Комфортная и безопасная среда; учитывайте океанские волны при купании.',
+budget: 'Выше среднего за счет дальнего перелета и прибрежного размещения.',
+timing: 'Декабрь–март — теплый сезон для пляжного отдыха.'
+}
+},
+
+// 5. Бюджетный туризм из России сегодня (1 обзорная статья)
+{
+id: 13,
+category: 'budget2026',
+categoryLabel: 'Бюджетный туризм из РФ',
+country: 'Обзор стран (2026–2027)',
+place: 'Вьетнам, Китай, Узбекистан, Грузия, Армения, Египет, Абхазия',
+title: 'Бюджетный туризм из России сегодня: обзор стран, как и куда бюджетно слетать',
+summary: 'Подробный обзор доступных направлений, логистики перелетов и стыковок, способов оплаты и ориентиров расходов на неделю отдыха.',
+readTime: '9 мин',
+safety: 9.2,
+visaFree: true,
+budgetFriendly: true,
+budgetLabel: 'от 45 000 ₽ / нед.',
+season: 'Круглый год',
+cover: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80',
+photos: [
+{ url: 'https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=1200&q=80', caption: 'Азиатские направления сочетают развитую логистику и доступные цены на месте.' },
+{ url: 'https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=1200&q=80', caption: 'Ближние регионы удобны для коротких поездок без сложных перелетов.' },
+{ url: 'https://images.unsplash.com/photo-1539650116574-8efeb43e2750?auto=format&fit=crop&w=1200&q=80', caption: 'Межсезонье на популярных курортах помогает сэкономить на поездке.' }
+ ],
+body: &lt;p&gt;Чтобы бюджетно слетать из России сегодня, важно сравнивать не только цену билета, но и стоимость проживания, еды и перемещений внутри страны, а также выбирать спокойные локации вдали от главных туристических толп.&lt;/p&gt; &lt;h3&gt;Куда и как бюджетно слетать&lt;/h3&gt; &lt;p&gt;&lt;strong&gt;Узбекистан (Самарканд, Бухара, Хива):&lt;/strong&gt; удобные перелеты, скоростные поезда между городами и невысокие цены на проживание и питание. Отличный вариант весной и осенью.&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Грузия и Армения:&lt;/strong&gt; быстрая логистика и гибкая длительность поездки — подойдут как для короткого уикенда, так и для недельного маршрута по горам и городам.&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Китай и Вьетнам:&lt;/strong&gt; выгодные стыковочные маршруты через крупные авиахабы и доступные цены на месте при грамотном выборе локаций и сезона.&lt;/p&gt; &lt;p&gt;&lt;strong&gt;Египет в межсезонье и Абхазия:&lt;/strong&gt; практичные варианты для пляжного и природного отдыха, если следить за сезонностью и выбирать менее загруженные места.&lt;/p&gt; &lt;h3&gt;Как снизить расходы на поездку&lt;/h3&gt; &lt;p&gt;Бронируйте билеты заранее или отслеживайте акции на стыковочные рейсы, избегайте пиковых праздничных дат, берите наличные в хорошем состоянии и комбинируйте наличные с доступными картами/приложениями оплаты.&lt;/p&gt;,
+isBudgetOverview: true,
+tips: {
+transport: 'Сравнивайте прямые рейсы и стыковки через крупные хабы; проверяйте багажные тарифы.',
+safety: 'Оформляйте страховку и выбирайте проверенные районы и трансферы.',
+budget: 'Считайте полный бюджет «перелет + жилье + еда + транспорт» и используйте калькулятор ниже.',
+timing: 'Межсезонье часто дает лучшую погоду без пиковых цен и толп.'
+}
+}
+];
+
+// Состояние приложения
+const state = {
+category: 'all',
+search: '',
+visaFree: false,
+budgetFriendly: false,
+highSafety: false,
+modalArticleId: null,
+modalPhotoIndex: 0
+};
+
+// Инициализация
+document.addEventListener('DOMContentLoaded', () => {
+bindAllEvents();
+syncTabsUI();
+renderSectionBanner();
+renderArticles();
+updateCalculator();
+updateChecklist();
+});
+
+function bindAllEvents() {
+// Все вкладки разделов (desktop, mobile, panel)
+document.querySelectorAll('.section-tab').forEach(btn => {
+btn.addEventListener('click', () => {
+const cat = btn.getAttribute('data-cat');
+selectCategory(cat, false);
+});
+});
+
+// Логотип сбрасывает фильтры и возвращает наверх
+document.getElementById('logo-reset-btn').addEventListener('click', () => {
+resetAllFilters();
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Кнопки навигации и скролла
+document.getElementById('scroll-to-calc-btn').addEventListener('click', () => scrollToElement('calculator-card'));
+document.getElementById('scroll-to-checklist-btn').addEventListener('click', () => scrollToElement('checklist-card'));
+document.getElementById('hero-explore-btn').addEventListener('click', () => scrollToElement('articles-section'));
+document.getElementById('hero-calc-btn').addEventListener('click', () => scrollToElement('calculator-card'));
+document.getElementById('hero-budget-btn').addEventListener('click', () => {
+selectCategory('budget2026', true);
+});
+
+// Поиск и кнопка очистки
+const searchInput = document.getElementById('search-input');
+const clearSearchBtn = document.getElementById('clear-search-btn');
+
+searchInput.addEventListener('input', (e) => {
+state.search = e.target.value.trim().toLowerCase();
+clearSearchBtn.classList.toggle('hidden', state.search.length === 0);
+renderArticles();
+});
+
+clearSearchBtn.addEventListener('click', () => {
+searchInput.value = '';
+state.search = '';
+clearSearchBtn.classList.add('hidden');
+searchInput.focus();
+renderArticles();
+});
+
+// Быстрые фильтры-теги
+document.getElementById('tag-visafree').addEventListener('click', (e) => {
+state.visaFree = !state.visaFree;
+e.currentTarget.setAttribute('aria-pressed', String(state.visaFree));
+e.currentTarget.classList.toggle('chip-active', state.visaFree);
+renderArticles();
+});
+
+document.getElementById('tag-budget').addEventListener('click', (e) => {
+state.budgetFriendly = !state.budgetFriendly;
+e.currentTarget.setAttribute('aria-pressed', String(state.budgetFriendly));
+e.currentTarget.classList.toggle('chip-active', state.budgetFriendly);
+renderArticles();
+});
+
+document.getElementById('tag-safety').addEventListener('click', (e) => {
+state.highSafety = !state.highSafety;
+e.currentTarget.setAttribute('aria-pressed', String(state.highSafety));
+e.currentTarget.classList.toggle('chip-active', state.highSafety);
+renderArticles();
+});
+
+// Кнопки сброса фильтров
+document.getElementById('reset-filters-btn').addEventListener('click', resetAllFilters);
+document.getElementById('empty-reset-btn').addEventListener('click', resetAllFilters);
+
+// Делегирование кликов по карточкам и кнопкам «Читать статью»
+document.getElementById('articles-grid').addEventListener('click', (e) => {
+const trigger = e.target.closest('[data-open-article]');
+if (trigger) {
+const id = Number(trigger.getAttribute('data-open-article'));
+openArticleModal(id, 0);
+}
+});
+
+// Калькулятор поездки
+['calc-destination', 'calc-style', 'calc-days', 'calc-travelers'].forEach(id => {
+document.getElementById(id).addEventListener('input', updateCalculator);
+document.getElementById(id).addEventListener('change', updateCalculator);
+});
+
+document.getElementById('calc-reset-btn').addEventListener('click', () => {
+document.getElementById('calc-destination').selectedIndex = 0;
+document.getElementById('calc-style').value = '1';
+document.getElementById('calc-days').value = '8';
+document.getElementById('calc-travelers').value = '1';
+updateCalculator();
+});
+
+document.getElementById('calc-open-article-btn').addEventListener('click', () => {
+const selected = document.getElementById('calc-destination').selectedOptions[0];
+const articleId = Number(selected.getAttribute('data-article')) || 1;
+openArticleModal(articleId, 0);
+});
+
+// Чек-лист путешественника
+document.querySelectorAll('.checklist-checkbox').forEach(cb => {
+cb.addEventListener('change', updateChecklist);
+});
+
+document.getElementById('checklist-reset-btn').addEventListener('click', () => {
+document.querySelectorAll('.checklist-checkbox').forEach(cb => {
+cb.checked = false;
+});
+updateChecklist();
+});
+
+// Кнопка «Наверх» и появление при скролле
+const scrollTopBtn = document.getElementById('scroll-top-btn');
+scrollTopBtn.addEventListener('click', () => {
+window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+window.addEventListener('scroll', () => {
+scrollTopBtn.classList.toggle('hidden', window.scrollY < 400);
+scrollTopBtn.classList.toggle('inline-flex', window.scrollY >= 400);
+}, { passive: true });
+
+// Модальный ридер: закрытие, фон, Escape, навигация по статьям
+document.getElementById('modal-close-btn').addEventListener('click', closeArticleModal);
+document.getElementById('modal-back-to-list-btn').addEventListener('click', closeArticleModal);
+document.getElementById('modal-backdrop').addEventListener('click', closeArticleModal);
+
+document.getElementById('modal-prev-btn').addEventListener('click', () => {
+if (state.modalArticleId === null) return;
+const idx = ARTICLES.findIndex(a => a.id === state.modalArticleId);
+const prevIdx = (idx - 1 + ARTICLES.length) % ARTICLES.length;
+openArticleModal(ARTICLES[prevIdx].id, 0);
+});
+
+document.getElementById('modal-next-btn').addEventListener('click', () => {
+if (state.modalArticleId === null) return;
+const idx = ARTICLES.findIndex(a => a.id === state.modalArticleId);
+const nextIdx = (idx + 1) % ARTICLES.length;
+openArticleModal(ARTICLES[nextIdx].id, 0);
+});
+
+document.addEventListener('keydown', (e) => {
+const modal = document.getElementById('article-modal');
+if (modal.classList.contains('hidden')) return;
+if (e.key === 'Escape') {
+closeArticleModal();
+} else if (e.key === 'ArrowRight') {
+document.getElementById('modal-next-btn').click();
+} else if (e.key === 'ArrowLeft') {
+document.getElementById('modal-prev-btn').click();
+}
+});
+}
+
+function scrollToElement(elementId) {
+const el = document.getElementById(elementId);
+if (!el) return;
+const headerOffset = 92;
+const y = el.getBoundingClientRect().top + window.scrollY - headerOffset;
+window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+}
+
+function selectCategory(cat, shouldScroll = false) {
+state.category = SECTIONS_META[cat] ? cat : 'all';
+syncTabsUI();
+renderSectionBanner();
+renderArticles();
+if (shouldScroll) {
+scrollToElement('articles-section');
+}
+}
+
+function syncTabsUI() {
+document.querySelectorAll('.section-tab').forEach(btn => {
+const isActive = btn.getAttribute('data-cat') === state.category;
+btn.classList.toggle('tab-active', isActive);
+btn.setAttribute('aria-selected', String(isActive));
+btn.setAttribute('aria-pressed', String(isActive));
+});
+}
+
+function resetAllFilters() {
+state.category = 'all';
+state.search = '';
+state.visaFree = false;
+state.budgetFriendly = false;
+state.highSafety = false;
+
+const searchInput = document.getElementById('search-input');
+searchInput.value = '';
+document.getElementById('clear-search-btn').classList.add('hidden');
+
+['tag-visafree', 'tag-budget', 'tag-safety'].forEach(id => {
+const el = document.getElementById(id);
+el.classList.remove('chip-active');
+el.setAttribute('aria-pressed', 'false');
+});
+
+syncTabsUI();
+renderSectionBanner();
+renderArticles();
+}
+
+function renderSectionBanner() {
+const meta = SECTIONS_META[state.category] || SECTIONS_META.all;
+document.getElementById('section-badge').textContent = meta.badge;
+document.getElementById('section-title').textContent = meta.title;
+document.getElementById('section-desc').textContent = meta.desc;
+}
+
+function getFilteredArticles() {
+return ARTICLES.filter(article => {
+if (state.category !== 'all' && article.category !== state.category) {
+return false;
+}
+if (state.visaFree && !article.visaFree) {
+return false;
+}
+if (state.budgetFriendly && !article.budgetFriendly) {
+return false;
+}
+if (state.highSafety && article.safety < 9.2) {
+return false;
+}
+if (state.search) {
+const haystack = ${article.title} ${article.summary} ${article.country} ${article.place} ${article.categoryLabel} ${article.body}.toLowerCase();
+if (!haystack.includes(state.search)) {
+return false;
+}
+}
+return true;
+});
+}
+
+function renderArticles() {
+const grid = document.getElementById('articles-grid');
+const emptyState = document.getElementById('empty-state');
+const counter = document.getElementById('results-counter');
+
+const list = getFilteredArticles();
+counter.textContent = Показано: ${list.length} ${declensionArticles(list.length)};
+
+if (list.length === 0) {
+grid.innerHTML = '';
+emptyState.classList.remove('hidden');
+return;
+}
+
+emptyState.classList.add('hidden');
+grid.innerHTML = list.map((article, i) => {
+const isWideBudget = article.isBudgetOverview && (state.category === 'budget2026' || list.length === 1);
+const spanClass = isWideBudget ? 'md:col-span-2 lg:col-span-3' : '';
+const fallbackUrl = https://placehold.co/900x600/1A362D/FAF8F5?text=${encodeURIComponent(article.country)}`;
+
+return &lt;article data-open-article="${article.id}"
+style="animation-delay: {spanClass}">
+<div>
+<div class="relative {article.cover}"
+alt="{fallbackUrl}';"
+class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+<div class="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent"></div>
+
+<div class="absolute top-3.5 left-3.5 flex flex-wrap gap-1.5">
+<span class="px-3 py-1 rounded-full bg-ivory/95 text-pine text-[11px] font-semibold shadow-sm">{article.visaFree ? '<span class="px-2.5 py-1 rounded-full bg-pine/90 text-ivory text-[11px] font-medium">Без визы / просто</span>' : ''}
+</div>
+
+<div class="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between text-ivory text-xs">
+<span class="font-medium truncate pr-2">{article.place}</span>
+<span class="px-2.5 py-0.5 rounded-full bg-charcoal/75 text-[11px] font-medium shrink-0">Безопасность $`{article.safety}</span>
+</div>
+</div>
+
+<div class="p-6">
+<div class="flex items-center gap-2 text-[11px] uppercase tracking-wider text-muted mb-2">
+<span>${article.season}&lt;/span&gt; &lt;span&gt;•&lt;/span&gt; &lt;span&gt;${article.readTime}</span>
+</div>
+<h3 class="font-editorial text-xl font-bold text-pine group-hover:text-terracotta transition-colors leading-snug mb-2.5">
+${article.title} &lt;/h3&gt; &lt;p class="text-sm text-muted leading-relaxed"&gt; ${article.summary}
+</p>
+</div>
+</div>
+
+<div class="px-6 pb-5 pt-3 border-t border-sand flex items-center justify-between gap-2">
+<span class="text-xs font-semibold text-pine">${article.budgetLabel}&lt;/span&gt; &lt;button type="button" data-open-article="${article.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sand hover:bg-terracotta text-pine hover:text-white text-xs font-semibold transition-colors">
+<span>Читать статью</span>
+<span>→</span>
+</button>
+</div>
+</article>
+`;
+}).join('');
+}
+
+function openArticleModal(articleId, photoIndex = 0) {
+const index = ARTICLES.findIndex(a => a.id === articleId);
+if (index === -1) return;
+
+state.modalArticleId = articleId;
+state.modalPhotoIndex = Math.max(0, Math.min(photoIndex, ARTICLES[index].photos.length - 1));
+
+const article = ARTICLES[index];
+document.getElementById('modal-category-badge').textContent = article.categoryLabel;
+document.getElementById('modal-article-counter').textContent = Статья${index + 1} из ${ARTICLES.length};
+
+const budgetTableHtml = article.isBudgetOverview ? &lt;div class="my-7 bg-sand/75 rounded-2xl p-4 sm:p-6 border border-sandDark overflow-x-auto"&gt; &lt;h4 class="font-editorial text-lg font-bold text-pine mb-3"&gt;Ориентиры расходов на 7 дней (на 1 чел. с перелетом из РФ)&lt;/h4&gt; &lt;table class="w-full text-left border-collapse min-w-[540px] text-xs sm:text-sm"&gt; &lt;thead&gt; &lt;tr class="border-b border-sandDark text-muted uppercase text-[11px]"&gt; &lt;th class="py-2.5 pr-3"&gt;Направление&lt;/th&gt; &lt;th class="py-2.5 px-3"&gt;Въезд&lt;/th&gt; &lt;th class="py-2.5 px-3"&gt;Сезон&lt;/th&gt; &lt;th class="py-2.5 pl-3 text-pine"&gt;Ориентир&lt;/th&gt; &lt;/tr&gt; &lt;/thead&gt; &lt;tbody class="divide-y divide-sandDark/60"&gt; &lt;tr&gt; &lt;td class="py-2.5 pr-3 font-semibold text-pine"&gt;Абхазия (побережье и источники)&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Паспорт РФ&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Май — Октябрь&lt;/td&gt; &lt;td class="py-2.5 pl-3 font-bold text-terracotta"&gt;от 45 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-2.5 pr-3 font-semibold text-pine"&gt;Армения и Грузия&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Без визы&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Весна — Осень&lt;/td&gt; &lt;td class="py-2.5 pl-3 font-bold text-terracotta"&gt;от 54 000 – 65 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-2.5 pr-3 font-semibold text-pine"&gt;Узбекистан (города Шелкового пути)&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Без визы&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Апр — Июнь, Сен — Нояб&lt;/td&gt; &lt;td class="py-2.5 pl-3 font-bold text-terracotta"&gt;от 56 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;tr&gt; &lt;td class="py-2.5 pr-3 font-semibold text-pine"&gt;Китай и Вьетнам&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;Безвиз / транзит&lt;/td&gt; &lt;td class="py-2.5 px-3"&gt;По региону&lt;/td&gt; &lt;td class="py-2.5 pl-3 font-bold text-terracotta"&gt;от 72 000 – 85 000 ₽&lt;/td&gt; &lt;/tr&gt; &lt;/tbody&gt; &lt;/table&gt; &lt;/div&gt; : '';
+
+document.getElementById('modal-article-body').innerHTML = &lt;div class="text-xs font-semibold uppercase tracking-wider text-terracotta mb-2"&gt;${article.country} • {article.readTime}
+</div>
+<h2 id="modal-article-title" class="font-editorial text-2xl sm:text-4xl font-bold text-pine leading-tight mb-3">
+{article.summary}
+</p>
+
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-sand/70 border border-sandDark mb-6 text-xs">
+<div>
+<span class="text-muted block text-[10px] uppercase">Безопасность</span>
+<strong class="text-pine">{article.budgetLabel}</strong>
+</div>
+<div>
+<span class="text-muted block text-[10px] uppercase">Въезд</span>
+<strong class="text-charcoal">{article.season}</strong>
+</div>
+</div>
+
+<!-- Интерактивная фотогалерея (3 фото на статью) -->
+<div class="mb-7 bg-sand/60 rounded-3xl p-3 sm:p-4 border border-sandDark">
+<div id="modal-gallery-stage"></div>
+<div class="flex items-center justify-between gap-2 mt-3 px-1">
+<button type="button" id="gallery-prev-btn" class="px-3.5 py-1.5 rounded-full bg-ivory hover:bg-sandDark border border-sandDark text-xs font-semibold text-pine transition-colors">
+← Пред. фото
+</button>
+<div class="flex items-center gap-1.5" id="gallery-dots"></div>
+<button type="button" id="gallery-next-btn" class="px-3.5 py-1.5 rounded-full bg-ivory hover:bg-sandDark border border-sandDark text-xs font-semibold text-pine transition-colors">
+След. фото →
+</button>
+</div>
+</div>
+
+<div class="article-prose">
+$`{article.body}
+</div>
+
+`${budgetTableHtml}
+
+<div class="mt-8 bg-pine text-ivory rounded-2xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+<div class="bg-ivory/10 rounded-xl p-3.5">
+<div class="text-[11px] uppercase tracking-wider text-terracotta font-semibold mb-1">Как добраться</div>
+<p class="text-sand/90 leading-relaxed">{article.tips.safety}</p>
+</div>
+<div class="bg-ivory/10 rounded-xl p-3.5">
+<div class="text-[11px] uppercase tracking-wider text-terracotta font-semibold mb-1">Бюджет</div>
+<p class="text-sand/90 leading-relaxed">{article.tips.timing}</p>
+</div>
+</div>
+`;
+
+renderModalGallery(article);
+
+document.getElementById('gallery-prev-btn').addEventListener('click', () => {
+const total = article.photos.length;
+state.modalPhotoIndex = (state.modalPhotoIndex - 1 + total) % total;
+renderModalGallery(article);
+});
+
+document.getElementById('gallery-next-btn').addEventListener('click', () => {
+const total = article.photos.length;
+state.modalPhotoIndex = (state.modalPhotoIndex + 1) % total;
+renderModalGallery(article);
+});
+
+document.getElementById('gallery-dots').addEventListener('click', (e) => {
+const dot = e.target.closest('[data-photo-idx]');
+if (dot) {
+state.modalPhotoIndex = Number(dot.getAttribute('data-photo-idx'));
+renderModalGallery(article);
+}
+});
+
+const modal = document.getElementById('article-modal');
+modal.classList.remove('hidden');
+modal.scrollTop = 0;
+document.body.style.overflow = 'hidden';
+}
+
+function renderModalGallery(article) {
+const idx = state.modalPhotoIndex;
+const current = article.photos[idx];
+const fallback = https://placehold.co/1200x700/284D40/FAF8F5?text=${encodeURIComponent(article.country + ' ' + (idx + 1))}`;
+
+document.getElementById('modal-gallery-stage').innerHTML = &lt;figure class="rounded-2xl overflow-hidden bg-sand"&gt; &lt;img src="${current.url}"
+alt="{fallback}';"
+class="w-full h-64 sm:h-96 object-cover">
+<figcaption class="px-4 py-2.5 text-xs text-muted flex items-center justify-between gap-2">
+<span>{idx + 1} / ${article.photos.length}&lt;/span&gt; &lt;/figcaption&gt; &lt;/figure&gt;;
+
+document.getElementById('gallery-dots').innerHTML = article.photos.map((_, pIdx) => {
+const active = pIdx === idx;
+return <button type="button" data-photo-idx="${pIdx}" aria-label="Фото {active ? 'bg-pine text-ivory' : 'bg-ivory text-charcoal border border-sandDark'}">${pIdx + 1}&lt;/button>;
+}).join('');
+}
+
+function closeArticleModal() {
+const modal = document.getElementById('article-modal');
+modal.classList.add('hidden');
+state.modalArticleId = null;
+document.body.style.overflow = '';
+}
+
+function updateCalculator() {
+const select = document.getElementById('calc-destination');
+const opt = select.selectedOptions[0];
+const flightPerPerson = Number(opt.getAttribute('data-flight')) || 40000;
+const dayRate = Number(opt.getAttribute('data-day')) || 5000;
+const visaText = opt.getAttribute('data-visa') || '';
+
+const styleFactor = Number(document.getElementById('calc-style').value) || 1;
+const days = Number(document.getElementById('calc-days').value) || 8;
+const travelers = Number(document.getElementById('calc-travelers').value) || 1;
+
+document.getElementById('calc-days-value').textContent = ${days} $`{declensionDays(days)}`; document.getElementById('calc-travelers-value').textContent =${travelers} чел.`;
+
+const flightTotal = flightPerPerson * travelers;
+const groupDiscount = travelers > 1 ? 0.9 : 1;
+const stayTotal = Math.round((dayRate * styleFactor * days * travelers * groupDiscount) / 500) * 500;
+const total = flightTotal + stayTotal;
+
+document.getElementById('calc-total-price').textContent = ${total.toLocaleString('ru-RU')} ₽; document.getElementById('calc-details').textContent =Перелет: ~${flightTotal.toLocaleString('ru-RU')} ₽ • На месте: ~${stayTotal.toLocaleString('ru-RU')} ₽ • ${visaText};
+}
+
+function updateChecklist() {
+const boxes = Array.from(document.querySelectorAll('.checklist-checkbox'));
+const done = boxes.filter(b => b.checked).length;
+const total = boxes.length;
+const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+document.getElementById('checklist-count').textContent = ${done} из ${total};
+document.getElementById('checklist-bar').style.width = ${percent}%;
+document.getElementById('checklist-complete-banner').classList.toggle('hidden', done !== total);
+}
+
+function declensionArticles(n) {
+const m10 = n % 10;
+const m100 = n % 100;
+if (m10 === 1 && m100 !== 11) return 'статья';
+if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return 'статьи';
+return 'статей';
+}
+
+function declensionDays(n) {
+const m10 = n % 10;
+const m100 = n % 100;
+if (m10 === 1 && m100 !== 11) return 'день';
+if (m10 >= 2 && m10 <= 4 && (m100 < 10 || m100 >= 20)) return 'дня';
+return 'дней';
+}
+
+function escapeHtml(str) {
+return String(str).replace(/[&<>"']/g, ch => ({
+'&': '&',
+'<': '<',
+'>': '>',
+'"': '"',
+"'": '''
+}[ch]));
+}
+</script>
+</body>
+</html>
